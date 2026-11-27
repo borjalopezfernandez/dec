@@ -199,6 +199,10 @@ def main
       exit(99)  
    end
  
+   if @datetime != nil and @sensingtime != nil then
+      @logger.error("usage of incompatible params -t and -s")
+      exit(99)  
+   end
    ## -------------------------------------------- 
     
    if @hourDelay != nil then

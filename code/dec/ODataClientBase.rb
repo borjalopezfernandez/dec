@@ -219,7 +219,8 @@ class ODataClientBase
                @logger.debug(response.message)
             end
 
-            if response.code != DHUS::API_RESOURCE_FOUND then
+            # API_RESOURCE_FOUND               = "200"
+            if response.code != "200" then
                raise "Error in request #{response.code} / #{response.message}"
             end
 
@@ -232,8 +233,9 @@ class ODataClientBase
             sleep(5.0)
          end
       end
-      ## ---------------------
       
+      
+      ## ---------------------
       if response == nil then
          if @isDebugMode == true then
             @logger.debug(e.backtrace)
@@ -248,6 +250,7 @@ class ODataClientBase
          begin    
             createFileMetadata(endpoint, mission, response.body, iSkip)
          rescue Exception => e
+            @logger.error(e.to_s)
             return false
          end
       end
@@ -509,6 +512,10 @@ class ODataClientBase
    ## create File with the query results
    def createFileMetadata(service_instance, mission, data, iSkip)
    
+      if @isDebugMode == true then
+         @logger.debug("ODataClient::createFileMetadata @full_path_dir : #{@full_path_dir} | mission : #{mission} | iSkip : #{iSkip}")
+      end
+
       prevDir = Dir.pwd
       
       begin
@@ -533,7 +540,7 @@ class ODataClientBase
       end
    
       if @sensingtime != nil then
-         filename = "#{Dir.pwd}/DEC_OPER_OP#{@system.slice(0,4)}_#{mission.ljust(3,"_")}_FCOPS_#{@currentDate}_V#{@sensingStart.gsub("-","").gsub(":","").split(".")[0]}_#{@sensingEnd.gsub("-","").gsub(":","").split(".")[0]}_#{@iTotal}_#{iSkip.to_s.rjust(@iTotal.to_s.length,'0')}.#{@format}"
+         filename = "DEC_OPER_OP#{@system.slice(0,4)}_#{mission.ljust(3,"_")}_FCOPS_#{@currentDate}_V#{@sensingStart.gsub("-","").gsub(":","").split(".")[0]}_#{@sensingEnd.gsub("-","").gsub(":","").split(".")[0]}_#{@iTotal}_#{iSkip.to_s.rjust(@iTotal.to_s.length,'0')}.#{@format}"
       end
    
       if @creationtime == nil and @sensingtime == nil and @datetime == nil then

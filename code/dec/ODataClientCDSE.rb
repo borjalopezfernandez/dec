@@ -63,6 +63,24 @@ class ODataClientCDSE < ODataClientBase
          @urlPaging   = CDSE::API_URL_ODATA_SELECT_PAGING_SENTINEL3C_OL_1_EFR___
       end
 
+      if query.include?("S3A") and query.include?("NR_OL_1_ERR___") then
+         @urlCount    = CDSE::API_URL_ODATA_COUNT_SENTINEL3A_NR_OL_1_ERR___
+         @urlSelect   = CDSE::API_URL_ODATA_SELECT_BASE_SENTINEL3A_NR_OL_1_ERR___
+         @urlPaging   = CDSE::API_URL_ODATA_SELECT_PAGING_SENTINEL3A_NR_OL_1_ERR___
+      end
+
+      if query.include?("S3B") and query.include?("NR_OL_1_ERR___") then
+         @urlCount    = CDSE::API_URL_ODATA_COUNT_SENTINEL3B_NR_OL_1_ERR___
+         @urlSelect   = CDSE::API_URL_ODATA_SELECT_BASE_SENTINEL3B_NR_OL_1_ERR___
+         @urlPaging   = CDSE::API_URL_ODATA_SELECT_PAGING_SENTINEL3B_NR_OL_1_ERR___
+      end
+
+      if query.include?("S3C") and query.include?("NR_OL_1_ERR___") then
+         @urlCount    = CDSE::API_URL_ODATA_COUNT_SENTINEL3C_NR_OL_1_ERR___
+         @urlSelect   = CDSE::API_URL_ODATA_SELECT_BASE_SENTINEL3C_NR_OL_1_ERR___
+         @urlPaging   = CDSE::API_URL_ODATA_SELECT_PAGING_SENTINEL3C_NR_OL_1_ERR___
+      end
+
       if query.include?("S3A") and query.include?("NR_OL_1_EFR___") then
          @urlCount    = CDSE::API_URL_ODATA_COUNT_SENTINEL3A_NR_OL_1_EFR___
          @urlSelect   = CDSE::API_URL_ODATA_SELECT_BASE_SENTINEL3A_NR_OL_1_EFR___
@@ -99,33 +117,66 @@ class ODataClientCDSE < ODataClientBase
          @urlPaging   = CDSE::API_URL_ODATA_SELECT_PAGING_SENTINEL3C_NT_OL_1_EFR___
       end
 
+      if query.include?("S3A") and query.include?("NR_SL_1_RBT___") then
+         @urlCount    = CDSE::API_URL_ODATA_COUNT_SENTINEL3A_NR_SL_1_RBT___
+         @urlSelect   = CDSE::API_URL_ODATA_SELECT_BASE_SENTINEL3A_NR_SL_1_RBT___
+         @urlPaging   = CDSE::API_URL_ODATA_SELECT_PAGING_SENTINEL3A_NR_SL_1_RBT___
+      end
+
+      if query.include?("S3B") and query.include?("NR_SL_1_RBT___") then
+         @urlCount    = CDSE::API_URL_ODATA_COUNT_SENTINEL3B_NR_SL_1_RBT___
+         @urlSelect   = CDSE::API_URL_ODATA_SELECT_BASE_SENTINEL3B_NR_SL_1_RBT___
+         @urlPaging   = CDSE::API_URL_ODATA_SELECT_PAGING_SENTINEL3B_NR_SL_1_RBT___
+      end
+
+      if query.include?("S3C") and query.include?("NR_SL_1_RBT___") then
+         @urlCount    = CDSE::API_URL_ODATA_COUNT_SENTINEL3C_NR_SL_1_RBT___
+         @urlSelect   = CDSE::API_URL_ODATA_SELECT_BASE_SENTINEL3C_NR_SL_1_RBT___
+         @urlPaging   = CDSE::API_URL_ODATA_SELECT_PAGING_SENTINEL3C_NR_SL_1_RBT___
+      end
+
+      if query.include?("S3A") and query.include?("NT_SL_1_RBT___") then
+         @urlCount    = CDSE::API_URL_ODATA_COUNT_SENTINEL3A_NT_SL_1_RBT___
+         @urlSelect   = CDSE::API_URL_ODATA_SELECT_BASE_SENTINEL3A_NT_SL_1_RBT___
+         @urlPaging   = CDSE::API_URL_ODATA_SELECT_PAGING_SENTINEL3A_NT_SL_1_RBT___
+      end
+
+      if query.include?("S3B") and query.include?("NT_SL_1_RBT___") then
+         @urlCount    = CDSE::API_URL_ODATA_COUNT_SENTINEL3B_NT_SL_1_RBT___
+         @urlSelect   = CDSE::API_URL_ODATA_SELECT_BASE_SENTINEL3B_NT_SL_1_RBT___
+         @urlPaging   = CDSE::API_URL_ODATA_SELECT_PAGING_SENTINEL3B_NT_SL_1_RBT___
+      end
+
+      if query.include?("S3C") and query.include?("NT_SL_1_RBT___") then
+         @urlCount    = CDSE::API_URL_ODATA_COUNT_SENTINEL3C_NT_SL_1_RBT___
+         @urlSelect   = CDSE::API_URL_ODATA_SELECT_BASE_SENTINEL3C_NT_SL_1_RBT___
+         @urlPaging   = CDSE::API_URL_ODATA_SELECT_PAGING_SENTINEL3C_NT_SL_1_RBT___
+      end
 
       if @sensingtime != nil then
-         @urlSelect   = CDSE::API_URL_ODATA_PRODUCT_SELECT_BY_SENSING
-         @urlPaging   = CDSE::API_URL_ODATA_PRODUCT_PAGING_BY_SENSING
-      
-         if @format == "json" then
-            @urlSelect   = CDSE::API_URL_ODATA_PRODUCT_SELECT_BY_SENSING_JSON
-            @urlPaging   = CDSE::API_URL_ODATA_PRODUCT_PAGING_BY_SENSING_JSON 
+
+         if @isDebugMode == true then
+            @logger.debug("ODataClientCDSE initialize with sensingtime  : #{sensingtime}")
          end
 
-         if @format == "csv" then
-            @urlSelect   = CDSE::API_URL_ODATA_PRODUCT_SELECT_BY_SENSING_CSV
-            @urlPaging   = CDSE::API_URL_ODATA_PRODUCT_PAGING_BY_SENSING_CSV
-         end
+         sensingtime_start = sensingtime.split(",")[0]
+         sensingtime_end   = sensingtime.split(",")[1]
+
+         @urlCount    = "#{@urlCount.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_start}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_end}"
+         @urlSelect   = "#{@urlSelect.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_start}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_end}&$orderby=ContentDate/Start asc&$top=1000"
+         @urlPaging   = "#{@urlPaging.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_start}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_end}&$orderby=ContentDate/Start asc&$top=1000&$skip="         
       end
       
-      if @datetime != nil and @isDebugMode == true then
-         @logger.debug("ODataClientCDSE initialize with datetime  : #{datetime}")
-         @logger.debug("ODataClientCDSE PublicationDate urlCount  : #{@urlCount}")
-         @logger.debug("ODataClientCDSE PublicationDate urlSelect : #{@urlSelect}")
-         @logger.debug("ODataClientCDSE PublicationDate urlPaging : #{@urlPaging}")
-      end
-
       if @datetime != nil then
          @urlCount    = "#{@urlCount.dup}#{CDSE::API_ODATA_FILTER_PUBLICATIONDATE}#{datetime}"
          @urlSelect   = "#{@urlSelect.dup}#{CDSE::API_ODATA_FILTER_PUBLICATIONDATE}#{datetime}&$orderby=ContentDate/Start asc&$top=1000"
          @urlPaging   = "#{@urlPaging.dup}#{CDSE::API_ODATA_FILTER_PUBLICATIONDATE}#{datetime}&$orderby=ContentDate/Start asc&$top=1000&$skip="
+      end
+
+      if @isDebugMode == true then
+         @logger.debug("ODataClientCDSE PublicationDate urlCount  : #{@urlCount}")
+         @logger.debug("ODataClientCDSE PublicationDate urlSelect : #{@urlSelect}")
+         @logger.debug("ODataClientCDSE PublicationDate urlPaging : #{@urlPaging}")
       end
 
 =begin

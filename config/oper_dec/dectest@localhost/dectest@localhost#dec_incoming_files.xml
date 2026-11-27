@@ -366,7 +366,7 @@
          <Name>LOCALHOST_SECURE_KEYS</Name>
          <LocalInbox>/tmp/dec/in_basket_if_localhost_secure_keys</LocalInbox>
          <DownloadDirs>
-            <Directory DepthSearch="0"></Directory>
+            <Directory DepthSearch="0">/tmp</Directory>
             <!-- 
 		      <Directory DepthSearch="0">dec_simul_if/localhost_secure_keys/download</Directory>
              -->

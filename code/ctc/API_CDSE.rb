@@ -18,6 +18,13 @@
 ## Authentication:
 ## https://documentation.dataspace.copernicus.eu/APIs/Token.html
 ##
+##
+## https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=ContentDate/Start%20gt%202019-05-15T00:00:00.000Z%20and%20ContentDate/Start%20lt%202019-05-16T00:00:00.000Z
+##
+## https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=Collection/Name%20eq%20%27Sentinel-3%27%20and%20ContentDate/Start%20gt%202021-05-20T00:00:00.000Z%20and%20ContentDate/Start%20lt%202021-07-21T00:00:00.000Z
+
+##
+
 ## Sentinel-3 OLCI products in the CDSE catalogue
 ## https://catalogue.dataspace.copernicus.eu/odata/v1/Attributes(SENTINEL-3)
 ## [{"Name":"productType","ValueType":"String"},{"Name":"landCover","ValueType":"Double"},{"Name":"cloudCover","ValueType":"Double"},{"Name":"timeliness","ValueType":"String"},{"Name":"brightCover","ValueType":"Double"},{"Name":"coordinates","ValueType":"String"},{"Name":"cycleNumber","ValueType":"Integer"},{"Name":"orbitNumber","ValueType":"Integer"},{"Name":"coastalCover","ValueType":"Double"},{"Name":"processorName","ValueType":"String"},{"Name":"closedSeaCover","ValueType":"Integer"},{"Name":"openOceanCover","ValueType":"Integer"},{"Name":"orbitDirection","ValueType":"String"},{"Name":"processingDate","ValueType":"DateTimeOffset"},{"Name":"snowOrIceCover","ValueType":"Double"},{"Name":"lastOrbitNumber","ValueType":"Integer"},{"Name":"operationalMode","ValueType":"String"},{"Name":"processingLevel","ValueType":"String"},{"Name":"processingCenter","ValueType":"String"},{"Name":"processorVersion","ValueType":"String"},{"Name":"salineWaterCover","ValueType":"Double"},{"Name":"tidalRegionCover","ValueType":"Double"},{"Name":"platformShortName","ValueType":"String"},{"Name":"baselineCollection","ValueType":"String"},{"Name":"lastOrbitDirection","ValueType":"String"},{"Name":"processingBaseline","ValueType":"String"},{"Name":"continentalIceCover","ValueType":"Integer"},{"Name":"instrumentShortName","ValueType":"String"},{"Name":"relativeOrbitNumber","ValueType":"Integer"},{"Name":"freshInlandWaterCover","ValueType":"Double"},{"Name":"lastRelativeOrbitNumber","ValueType":"Integer"},{"Name":"platformSerialIdentifier","ValueType":"String"}]
@@ -124,6 +131,15 @@ module CDSE
    API_URL_ODATA_COUNT_SENTINEL3C_NR_OL_1_EFR___  =\
     "#{API_ROOT}/odata/v1/Products?$select=Name&$top=1&$count=True&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'C') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_EFR___')"
  
+   API_URL_ODATA_COUNT_SENTINEL3A_NR_OL_1_ERR___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$top=1&$count=True&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'A') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_ERR___')"
+ 
+   API_URL_ODATA_COUNT_SENTINEL3B_NR_OL_1_ERR___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$top=1&$count=True&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'B') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_ERR___')"
+ 
+   API_URL_ODATA_COUNT_SENTINEL3C_NR_OL_1_ERR___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$top=1&$count=True&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'C') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_ERR___')"
+ 
    API_URL_ODATA_COUNT_SENTINEL3_OL_1_ERR___  =\
     "#{API_ROOT}/odata/v1/Products?$select=Name&$top=1&$count=True&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_ERR___')"
 
@@ -154,6 +170,15 @@ module CDSE
    API_URL_ODATA_SELECT_BASE_SENTINEL3C_NT_OL_1_EFR___  =\
     "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NT') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'C') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_EFR___')"
  
+   API_URL_ODATA_SELECT_BASE_SENTINEL3A_NR_OL_1_ERR___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'A') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_ERR___')"
+
+   API_URL_ODATA_SELECT_BASE_SENTINEL3B_NR_OL_1_ERR___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'B') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_ERR___')"
+
+   API_URL_ODATA_SELECT_BASE_SENTINEL3C_NR_OL_1_ERR___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'C') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_ERR___')"
+
    API_URL_ODATA_SELECT_BASE_SENTINEL3A_NR_OL_1_EFR___  =\
     "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'A') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_EFR___')"
 
@@ -162,6 +187,15 @@ module CDSE
 
    API_URL_ODATA_SELECT_BASE_SENTINEL3C_NR_OL_1_EFR___  =\
     "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'C') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_EFR___')"
+
+   API_URL_ODATA_SELECT_BASE_SENTINEL3A_NR_SL_1_RBT___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'A') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'SL_1_RBT___')"
+ 
+   API_URL_ODATA_SELECT_BASE_SENTINEL3B_NR_SL_1_RBT___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'B') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'SL_1_RBT___')"
+
+   API_URL_ODATA_SELECT_BASE_SENTINEL3C_NR_SL_1_RBT___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'C') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'SL_1_RBT___')"
 
    API_URL_ODATA_SELECT_BASE_SENTINEL3_OL_1_EFR___  =\
     "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_EFR___')"
@@ -177,6 +211,24 @@ module CDSE
 
    API_URL_ODATA_SELECT_SENTINEL3_SL_1_RBT___  =\
    "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'SL_1_RBT___')&$orderby=ContentDate/Start asc&$top=1000"
+
+   API_URL_ODATA_COUNT_SENTINEL3A_NR_SL_1_RBT___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$top=1&$count=True&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'A') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'SL_1_RBT___')"
+
+   API_URL_ODATA_COUNT_SENTINEL3B_NR_SL_1_RBT___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$top=1&$count=True&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'B') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'SL_1_RBT___')"
+
+   API_URL_ODATA_COUNT_SENTINEL3C_NR_SL_1_RBT___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$top=1&$count=True&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'C') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'SL_1_RBT___')"
+
+   API_URL_ODATA_COUNT_SENTINEL3A_NT_SL_1_RBT___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$top=1&$count=True&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NT') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'A') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'SL_1_RBT___')"
+
+   API_URL_ODATA_COUNT_SENTINEL3B_NT_SL_1_RBT___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$top=1&$count=True&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NT') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'B') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'SL_1_RBT___')"
+
+   API_URL_ODATA_COUNT_SENTINEL3C_NT_SL_1_RBT___  =\
+    "#{API_ROOT}/odata/v1/Products?$select=Name&$top=1&$count=True&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NT') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'C') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'SL_1_RBT___')"
 
    API_URL_ODATA_SELECT_PAGING_BASE_SENTINEL3_OL_1_ERR___  =\
    "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_ERR___')"
@@ -213,6 +265,24 @@ module CDSE
 
    API_URL_ODATA_SELECT_PAGING_SENTINEL3C_NR_OL_1_EFR___  =\
    "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'C') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_EFR___')&$orderby=ContentDate/Start asc&$top=1000&$skip="
+
+   API_URL_ODATA_SELECT_PAGING_SENTINEL3A_NR_OL_1_ERR___  =\
+   "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'A') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_ERR___')&$orderby=ContentDate/Start asc&$top=1000&$skip="
+
+   API_URL_ODATA_SELECT_PAGING_SENTINEL3B_NR_OL_1_ERR___  =\
+   "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'B') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_ERR___')&$orderby=ContentDate/Start asc&$top=1000&$skip="
+
+   API_URL_ODATA_SELECT_PAGING_SENTINEL3C_NR_OL_1_ERR___  =\
+   "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'C') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_ERR___')&$orderby=ContentDate/Start asc&$top=1000&$skip="
+
+   API_URL_ODATA_SELECT_PAGING_SENTINEL3A_NR_SL_1_RBT___  =\
+   "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'A') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'SL_1_RBT___')&$orderby=ContentDate/Start asc&$top=1000&$skip="
+
+   API_URL_ODATA_SELECT_PAGING_SENTINEL3B_NR_SL_1_RBT___  =\
+   "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'B') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'SL_1_RBT___')&$orderby=ContentDate/Start asc&$top=1000&$skip="
+
+   API_URL_ODATA_SELECT_PAGING_SENTINEL3C_NR_SL_1_RBT___  =\
+   "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'timeliness' and att/OData.CSC.StringAttribute/Value eq 'NR') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'C') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'SL_1_RBT___')&$orderby=ContentDate/Start asc&$top=1000&$skip="
 
    API_URL_ODATA_SELECT_PAGING_SENTINEL3A_OL_1_EFR___  =\
    "#{API_ROOT}/odata/v1/Products?$select=Name&$filter=Collection/Name eq 'SENTINEL-3' and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'platformSerialIdentifier' and att/OData.CSC.StringAttribute/Value eq 'A') and Attributes/OData.CSC.StringAttribute/any(att:att/Name eq 'productType' and att/OData.CSC.StringAttribute/Value eq 'OL_1_EFR___')&$orderby=ContentDate/Start asc&$top=1000&$skip="
@@ -294,13 +364,16 @@ module CDSE
    
    API_ODATA_FILTER_PUBLICATIONDATE   = " and PublicationDate gt "
 
+   API_ODATA_FILTER_CONTENTDATE_START   = " and ContentDate/Start gt"
+   API_ODATA_FILTER_CONTENTDATE_END     = " and ContentDate/End lt"
+
    API_ODATA_ORDERBY_ASC            = "&$filter=IngestionDate gt datetime'2021-03-24T00:00:00.000'"
    
    API_ODATA_FILTER_INGESTIONDATE   = "&$filter=IngestionDate gt datetime'2021-03-24T00:00:00.000'"
 
    ## https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=year(IngestionDate) eq 2017 and month(IngestionDate) eq 12
    
-   API_ODATA_FILTER_VALIDITY        = "&$filter=ContentDate/Start ge datetime '2021-03-24T00:00:00.000 and ContentDate/End le datetime'2021-03-25T00:00:00.000'"
+   API_ODATA_FILTER_VALIDITY        = "&$filter=ContentDate/Start gt datetime '2021-03-24T00:00:00.000 and ContentDate/End lt datetime'2021-03-25T00:00:00.000'"
    
    API_RESOURCE_FOUND               = "200"
    API_TOP_LIMIT_ITEMS              = 1000
