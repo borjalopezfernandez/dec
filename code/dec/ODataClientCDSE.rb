@@ -21,6 +21,18 @@ class ODataClientCDSE < ODataClientBase
          @logger.debug("ODataClientCDSE initialize with query: #{query}, creationtime: #{creationtime}, datetime: #{datetime}, sensingtime: #{sensingtime}, full_path_dir: #{full_path_dir}, download: #{download}, list_only: #{list_only}")
       end
 
+      @product_type = nil
+      for product_type in CDSE::LIST_OF_PRODUCT_TYPES do
+         if query.include?(product_type) then
+            @product_type = product_type
+            break
+         end
+      end
+
+      if @product_type == nil then
+         raise "ODataClientCDSE initialize: No valid product type found in query: #{query}"
+      end
+
       @topLimits   = CDSE::API_TOP_LIMIT_ITEMS
 
       @urlCount    = CDSE::API_URL_ODATA_PRODUCT_COUNT
@@ -162,9 +174,16 @@ class ODataClientCDSE < ODataClientBase
          sensingtime_start = sensingtime.split(",")[0]
          sensingtime_end   = sensingtime.split(",")[1]
 
+=begin         
          @urlCount    = "#{@urlCount.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_start}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_end}"
          @urlSelect   = "#{@urlSelect.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_start}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_end}&$orderby=ContentDate/Start asc&$top=1000"
-         @urlPaging   = "#{@urlPaging.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_start}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_end}&$orderby=ContentDate/Start asc&$top=1000&$skip="         
+         @urlPaging   = "#{@urlPaging.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_start}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_end}&$orderby=ContentDate/Start asc&$top=1000&$skip="
+
+
+=end
+         @urlCount    = "#{@urlCount.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_end}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_start}"
+         @urlSelect   = "#{@urlSelect.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_end}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_start}&$orderby=ContentDate/Start asc&$top=1000"
+         @urlPaging   = "#{@urlPaging.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_end}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_start}&$orderby=ContentDate/Start asc&$top=1000&$skip="
       end
       
       if @datetime != nil then

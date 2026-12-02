@@ -91,6 +91,8 @@ S3B_OL_1_EFR____20260411T222438_20260411T222723_20260412T004441_0165_119_001_144
 
 module CDSE
 
+   LIST_OF_PRODUCT_TYPES = ['OL_1_EFR___', 'OL_1_ERR___', 'SL_1_RBT___']
+
    API_ROOT = "https://catalogue.dataspace.copernicus.eu"
 
    API_URL_ODATA_PRODUCT_PAGING     =\
@@ -363,9 +365,6 @@ module CDSE
    API_ODATA_ORDERBY_CONTENTDATE_START_DESC  = "&$orderby=ContentDate/Start desc"
    
    API_ODATA_FILTER_PUBLICATIONDATE   = " and PublicationDate gt "
-
-   API_ODATA_FILTER_CONTENTDATE_START   = " and ContentDate/Start gt"
-   API_ODATA_FILTER_CONTENTDATE_END     = " and ContentDate/End lt"
 
    API_ODATA_ORDERBY_ASC            = "&$filter=IngestionDate gt datetime'2021-03-24T00:00:00.000'"
    

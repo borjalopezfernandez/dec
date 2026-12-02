@@ -278,15 +278,20 @@ def main
    if @query.include?("PRIP") == true then
       ret = queryPRIP(@user, @password, @query)
    else
-      factory = ODataClientFactory.new(@user, @password, @query, @creationtime, @datetime, @sensingtime,  @full_path_dir, @bDownload, @logger, @listOnly, @isDebugMode)
-      
-      client  = factory.get_instance   
-      
-      if @isDebugMode == true then
-         client.setDebugMode
-      end
+      begin
+         factory = ODataClientFactory.new(@user, @password, @query, @creationtime, @datetime, @sensingtime,  @full_path_dir, @bDownload, @logger, @listOnly, @isDebugMode)
+         client  = factory.get_instance   
 
-      ret = client.exec_query
+         if @isDebugMode == true then
+            client.setDebugMode
+         end
+
+         ret = client.exec_query
+
+      rescue Exception => e
+         @logger.error("[DEC_668] I/F #{@query.split(":")[0]}: #{e.to_s}")
+         exit(1)
+      end
    end
  
    ## --------------------------------------------
