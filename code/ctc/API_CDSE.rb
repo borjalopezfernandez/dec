@@ -366,6 +366,9 @@ module CDSE
    
    API_ODATA_FILTER_PUBLICATIONDATE   = " and PublicationDate gt "
 
+   API_ODATA_FILTER_CONTENTDATE_START   = " and ContentDate/Start gt"
+   API_ODATA_FILTER_CONTENTDATE_END     = " and ContentDate/End lt"
+
    API_ODATA_ORDERBY_ASC            = "&$filter=IngestionDate gt datetime'2021-03-24T00:00:00.000'"
    
    API_ODATA_FILTER_INGESTIONDATE   = "&$filter=IngestionDate gt datetime'2021-03-24T00:00:00.000'"
