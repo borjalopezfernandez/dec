@@ -82,6 +82,11 @@ class ODataClientBase
       end
       ## --------------------------------------------
 
+      if @urlCount == nil and @urlPaging == nil then
+         ret = querySelect(@mission, @urlSelect, @urlPaging, @condition, @type)
+         return ret
+      end
+
       ## query count of products
       
       ret = queryCount(@urlCount, @condition)
@@ -222,6 +227,11 @@ class ODataClientBase
             # API_RESOURCE_FOUND               = "200"
             if response.code != "200" then
                raise "Error in request #{response.code} / #{response.message}"
+            end
+
+            if urlPage == nil then
+               puts response.body
+               return true
             end
 
          rescue Exception => e

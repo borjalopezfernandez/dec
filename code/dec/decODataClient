@@ -14,6 +14,10 @@
 # --query cdse:s3:SL_1_RBT___
 #
 #
+# Query by Sentinel-3 product name
+#
+# --query cdse:S3A_SL_1_RBT____20261214T133225_20261214T133525_20261214T152028_0179_147_195_3780_PS1_O_NR_005.SEN3
+#
 # DHUS queries:
 #
 # Query by Sentinel-2 Datatake Identifier: which looks for the associated
@@ -493,7 +497,7 @@ def usage
    
    fullpathFile = File.expand_path(__FILE__)
    
-   value = `#{"head -58 #{fullpathFile}"}`
+   value = `#{"head -63 #{fullpathFile}"}`
       
    value.lines.drop(1).each{
       |line|

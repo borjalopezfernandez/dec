@@ -15,6 +15,10 @@
 ## Attributes/OData.CSC.StringAttribute/any(att:att/Name eq ‘[Attribute.Name]’ and att/OData.CSC.StringAttribute/Value eq ‘[Attribute.Value]’)
 ##
 ##
+##  https://catalogue.dataspace.copernicus.eu/odata/v1/Products?$filter=Name%20eq%20%27S1A_IW_GRDH_1SDV_20141031T161924_20141031T161949_003076_003856_634E.SAFE%27
+##
+##
+##
 ## Authentication:
 ## https://documentation.dataspace.copernicus.eu/APIs/Token.html
 ##
@@ -94,6 +98,9 @@ module CDSE
    LIST_OF_PRODUCT_TYPES = ['OL_1_EFR___', 'OL_1_ERR___', 'SL_1_RBT___']
 
    API_ROOT = "https://catalogue.dataspace.copernicus.eu"
+
+   API_URL_ODATA_PRODUCT_SELECT_NAME  =\
+     "#{API_ROOT}/odata/v1/Products?$filter=Name eq "
 
    API_URL_ODATA_PRODUCT_PAGING     =\
     "#{API_ROOT}/odata/v1/Products?$format=xml&$select=Id,Online,ContentLength,CreationDate,IngestionDate,EvictionDate,ContentDate,ContentGeometry&$top=50&$skip="
@@ -368,6 +375,12 @@ module CDSE
 
    API_ODATA_FILTER_CONTENTDATE_START   = " and ContentDate/Start gt"
    API_ODATA_FILTER_CONTENTDATE_END     = " and ContentDate/End lt"
+
+   API_ODATA_CONDITION_CONTENTDATE_START_GT  = "ContentDate/Start gt"
+   API_ODATA_CONDITION_CONTENTDATE_START_LT  = "ContentDate/Start lt"
+   API_ODATA_CONDITION_CONTENTDATE_END_GT    = "ContentDate/End gt"
+   API_ODATA_CONDITION_CONTENTDATE_END_LT    = "ContentDate/End lt"
+
 
    API_ODATA_ORDERBY_ASC            = "&$filter=IngestionDate gt datetime'2021-03-24T00:00:00.000'"
    

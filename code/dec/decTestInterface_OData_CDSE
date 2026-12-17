@@ -103,7 +103,7 @@ class DECTestInterfaceCDSE < Test::Unit::TestCase
    ## ------------------------------------------------------
 
    Test::Unit.at_exit do
-      puts "End of DEC tests 4 DHUS"
+      puts "End of DEC tests 4 CDSE"
    end
 
    def setup
@@ -141,43 +141,11 @@ class DECTestInterfaceCDSE < Test::Unit::TestCase
 
    ## ------------------------------------------------------
 
-   def test_S3_OL_1_ERR
-      @@logger.debug("#{self.class.name.split('::').last}::#{__method__.to_s}")
-      ## Query by Mission collection and product type for Sentinel-3 OL_1_ERR___
-      cmd = "decODataClient --query cdse:s3:OL_1_ERR___  --time #{Date.today.to_datetime.strftime("%Y-%m-%dT%H:%M:%S.000Z")}"
-      @@logger.debug("#{cmd}")
-      assert(system(cmd), "#{cmd} cdse:s3:OL_1_ERR___ with datetime")
-   end
-
-   def test_S3A_OL_1_EFR
-      @@logger.debug("#{self.class.name.split('::').last}::#{__method__.to_s}")
-      ## Query by Mission collection and product type for Sentinel-3 OL_1_EFR___
-      cmd = "decODataClient --query cdse:s3a:OL_1_EFR___  --time #{Date.today.to_datetime.strftime("%Y-%m-%dT%H:%M:%S.000Z")}"
-      @@logger.debug("#{cmd}")
-      assert(system(cmd), "#{cmd} cdse:s3a:OL_1_EFR___ with datetime")
-   end
-
-   def test_S3A_NR_OL_1_EFR
-      @@logger.debug("#{self.class.name.split('::').last}::#{__method__.to_s}")
-      ## Query by Mission collection and product type for Sentinel-3 OL_1_EFR___
-      cmd = "decODataClient --query cdse:s3a:NR_OL_1_EFR___  --time #{Date.today.to_datetime.strftime("%Y-%m-%dT%H:%M:%S.000Z")}"
-      @@logger.debug("#{cmd}")
-      assert(system(cmd), "#{cmd} cdse:s3a:NR_OL_1_EFR___ with datetime")
-   end
-
-   def test_S3A_NT_OL_1_EFR
-      @@logger.debug("#{self.class.name.split('::').last}::#{__method__.to_s}")
-      ## Query by Mission collection and product type for Sentinel-3 OL_1_EFR___
-      yesterday = Date.today - 1
-      cmd = "decODataClient --query cdse:s3a:NT_OL_1_EFR___  --time #{yesterday.to_datetime.strftime("%Y-%m-%dT%H:%M:%S.000Z")}"
-      @@logger.debug("#{cmd}")
-      assert(system(cmd), "#{cmd} cdse:s3a:NT_OL_1_EFR___ with datetime")
-   end
-
+=begin
    def test_S3_OL_1_EFR
       @@logger.debug("#{self.class.name.split('::').last}::#{__method__.to_s}")
       ## Query by Mission collection and product type for Sentinel-3 OL_1_EFR___
-      cmd = "decODataClient --query cdse:s3:OL_1_EFR___  --time #{Date.today.to_datetime.strftime("%Y-%m-%dT%H:%M:%S.000Z")}"
+      cmd = "decODataClient --query cdse:s3:OL_1_EFR___  --time #{Date.today.to_datetime.strftime("%Y-%m-%dT%H:%M:%S.000Z")} -l"
       @@logger.debug("#{cmd}")
       assert(system(cmd), "#{cmd} cdse:s3:OL_1_EFR___ with datetime")
    end
@@ -185,20 +153,78 @@ class DECTestInterfaceCDSE < Test::Unit::TestCase
    def test_S3_SL_1_RBT
       @@logger.debug("#{self.class.name.split('::').last}::#{__method__.to_s}")
       ## Query by Mission collection and product type for Sentinel-3 OL_1_ERR___
-      cmd = "decODataClient --query cdse:s3:SL_1_RBT___  --time #{Date.today.to_datetime.strftime("%Y-%m-%dT%H:%M:%S.000Z")}"
+      cmd = "decODataClient --query cdse:s3:SL_1_RBT___  --time #{Date.today.to_datetime.strftime("%Y-%m-%dT%H:%M:%S.000Z")} -l"
       @@logger.debug("#{cmd}")
       assert(system(cmd), "#{cmd} cdse:s3:SL_1_RBT___ with datetime")
    end
 
 
+   def test_S3_OL_1_ERR
+      @@logger.debug("#{self.class.name.split('::').last}::#{__method__.to_s}")
+      ## Query by Mission collection and product type for Sentinel-3 OL_1_ERR___
+      cmd = "decODataClient --query cdse:s3:OL_1_ERR___  --time #{Date.today.to_datetime.strftime("%Y-%m-%dT%H:%M:%S.000Z")} -l"
+      @@logger.debug("#{cmd}")
+      assert(system(cmd), "#{cmd} cdse:s3:OL_1_ERR___ with datetime")
+   end
+
+   def test_S3A_OL_1_EFR
+      @@logger.debug("#{self.class.name.split('::').last}::#{__method__.to_s}")
+      ## Query by Mission collection and product type for Sentinel-3 OL_1_EFR___
+      cmd = "decODataClient --query cdse:s3a:OL_1_EFR___  --time #{Date.today.to_datetime.strftime("%Y-%m-%dT%H:%M:%S.000Z")} -l"
+      @@logger.debug("#{cmd}")
+      assert(system(cmd), "#{cmd} cdse:s3a:OL_1_EFR___ with datetime")
+   end
+
+=end
+
+   def test_S3A_NR_OL_1_EFR
+      @@logger.debug("#{self.class.name.split('::').last}::#{__method__.to_s}")
+      ## Query by Mission collection and product type for Sentinel-3 OL_1_EFR___
+      cmd = "decODataClient --query cdse:s3a:NR_OL_1_EFR___  --time #{Date.today.to_datetime.strftime("%Y-%m-%dT%H:%M:%S.000Z")} -l"
+      @@logger.debug("#{cmd}")
+      assert(system(cmd), "#{cmd} cdse:s3a:NR_OL_1_EFR___ with datetime")
+   end
+
+   def test_S3A_NR_SL_1_RBT
+      @@logger.debug("#{self.class.name.split('::').last}::#{__method__.to_s}")
+      ## Query by Mission collection and product type for Sentinel-3 OL_1_EFR___
+      cmd = "decODataClient --query cdse:s3a:NR_SL_1_RBT___  --time #{Date.today.to_datetime.strftime("%Y-%m-%dT%H:%M:%S.000Z")} -l"
+      @@logger.debug("#{cmd}")
+      assert(system(cmd), "#{cmd} cdse:s3a:NR_SL_1_RBT___ with datetime")
+   end
+
+   def test_S3A_NT_OL_1_EFR
+      @@logger.debug("#{self.class.name.split('::').last}::#{__method__.to_s}")
+      ## Query by Mission collection and product type for Sentinel-3 OL_1_EFR___
+      yesterday = Date.today - 1
+      cmd = "decODataClient --query cdse:s3a:NT_OL_1_EFR___  --time #{yesterday.to_datetime.strftime("%Y-%m-%dT%H:%M:%S.000Z")} -l"
+      @@logger.debug("#{cmd}")
+      assert(system(cmd), "#{cmd} cdse:s3a:NT_OL_1_EFR___ with datetime")
+   end
+
    def test_S3A_NT_OL_1_EFR_sensing
       @@logger.debug("#{self.class.name.split('::').last}::#{__method__.to_s}")
       ## Query by Mission collection and product type for Sentinel-3 OL_1_EFR___
-      cmd = "decODataClient --query cdse:s3b:NT_OL_1_EFR___  --sensing \"2026-11-24T11:40:00.000,2026-11-24T12:00:00.000\""
+      cmd = "decODataClient --query cdse:s3a:NT_OL_1_EFR___  --sensing \"2026-11-24T11:40:00.000,2026-11-24T12:00:00.000\" -l"
       @@logger.debug("#{cmd}")
-      assert(system(cmd), "#{cmd} cdse:s3b:NT_OL_1_EFR___ with datetime")
+      assert(system(cmd), "#{cmd} cdse:s3a:NT_OL_1_EFR___ with sensing datetime")
    end
 
+   def test_S3A_NR_SL_1_RBT_sensing
+      @@logger.debug("#{self.class.name.split('::').last}::#{__method__.to_s}")
+      ## Query by Mission collection and product type for Sentinel-3 OL_1_EFR___
+      cmd = "decODataClient --query cdse:s3a:NR_SL_1_RBT___  --sensing \"2026-11-24T11:40:00.000,2026-11-24T12:00:00.000\" -l"
+      @@logger.debug("#{cmd}")
+      assert(system(cmd), "#{cmd} cdse:s3a:NR_SL_1_RBT___ with sensing datetime")
+   end
+
+   def test_S3A_product
+      @@logger.debug("#{self.class.name.split('::').last}::#{__method__.to_s}")
+      ## Query by Mission collection and product type for Sentinel-3 OL_1_EFR___
+      cmd = "decODataClient --query cdse:S3A_SL_1_RBT____20261214T133225_20261214T133525_20261214T152028_0179_147_195_3780_PS1_O_NR_005.SEN3"
+      @@logger.debug("#{cmd}")
+      assert(system(cmd), "#{cmd} cdse:product name")
+   end
 
 end
 

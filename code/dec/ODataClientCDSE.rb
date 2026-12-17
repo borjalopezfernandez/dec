@@ -33,6 +33,21 @@ class ODataClientCDSE < ODataClientBase
          raise "ODataClientCDSE initialize: No valid product type found in query: #{query}"
       end
 
+      # S3A_SL_1_RBT____20261214T133225_20261214T133525_20261214T152028_0179_147_195_3780_PS1_O_NR_005.SEN3
+
+      if query.include?(".SEN3") then
+         filename = query.split("CDSE:")[1]
+         
+         @urlSelect   = CDSE::API_URL_ODATA_PRODUCT_SELECT_NAME + "'#{filename}'"
+         @urlCount    = nil
+         @urlPaging   = nil
+         if @isDebugMode == true then
+            @logger.debug("ODataClientCDSE initialize with filename: #{filename}")
+            @logger.debug("#{@urlSelect}")
+         end
+         return
+      end
+
       @topLimits   = CDSE::API_TOP_LIMIT_ITEMS
 
       @urlCount    = CDSE::API_URL_ODATA_PRODUCT_COUNT
@@ -174,16 +189,21 @@ class ODataClientCDSE < ODataClientBase
          sensingtime_start = sensingtime.split(",")[0]
          sensingtime_end   = sensingtime.split(",")[1]
 
-=begin         
-         @urlCount    = "#{@urlCount.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_start}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_end}"
-         @urlSelect   = "#{@urlSelect.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_start}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_end}&$orderby=ContentDate/Start asc&$top=1000"
-         @urlPaging   = "#{@urlPaging.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_start}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_end}&$orderby=ContentDate/Start asc&$top=1000&$skip="
+         
+         # @urlCount    = "#{@urlCount.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_start}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_end}"
+         # @urlSelect   = "#{@urlSelect.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_start}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_end}&$orderby=ContentDate/Start asc&$top=1000"
+         # @urlPaging   = "#{@urlPaging.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_start}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_end}&$orderby=ContentDate/Start asc&$top=1000&$skip="
+
+         @urlCount    = "#{@urlCount.dup} and ( (#{CDSE::API_ODATA_CONDITION_CONTENTDATE_START_GT} #{sensingtime_start} and #{CDSE::API_ODATA_CONDITION_CONTENTDATE_START_LT} #{sensingtime_end}) or (#{CDSE::API_ODATA_CONDITION_CONTENTDATE_END_GT} #{sensingtime_start} and #{CDSE::API_ODATA_CONDITION_CONTENTDATE_END_LT} #{sensingtime_end}) )"
+         @urlSelect   = "#{@urlSelect.dup} and ( (#{CDSE::API_ODATA_CONDITION_CONTENTDATE_START_GT} #{sensingtime_start} and #{CDSE::API_ODATA_CONDITION_CONTENTDATE_START_LT} #{sensingtime_end}) or (#{CDSE::API_ODATA_CONDITION_CONTENTDATE_END_GT} #{sensingtime_start} and #{CDSE::API_ODATA_CONDITION_CONTENTDATE_END_LT} #{sensingtime_end}) )&$orderby=ContentDate/Start asc&$top=1000"
+         @urlPaging   = "#{@urlPaging.dup} and ( (#{CDSE::API_ODATA_CONDITION_CONTENTDATE_START_GT} #{sensingtime_start} and #{CDSE::API_ODATA_CONDITION_CONTENTDATE_START_LT} #{sensingtime_end}) or (#{CDSE::API_ODATA_CONDITION_CONTENTDATE_END_GT} #{sensingtime_start} and #{CDSE::API_ODATA_CONDITION_CONTENTDATE_END_LT} #{sensingtime_end}) )&$orderby=ContentDate/Start asc&$top=1000&$skip="
 
 
-=end
+=begin   
          @urlCount    = "#{@urlCount.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_end}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_start}"
          @urlSelect   = "#{@urlSelect.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_end}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_start}&$orderby=ContentDate/Start asc&$top=1000"
          @urlPaging   = "#{@urlPaging.dup}#{CDSE::API_ODATA_FILTER_CONTENTDATE_START} #{sensingtime_end}#{CDSE::API_ODATA_FILTER_CONTENTDATE_END} #{sensingtime_start}&$orderby=ContentDate/Start asc&$top=1000&$skip="
+=end      
       end
       
       if @datetime != nil then
